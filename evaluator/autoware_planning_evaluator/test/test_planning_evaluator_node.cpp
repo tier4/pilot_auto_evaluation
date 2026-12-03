@@ -20,10 +20,10 @@
 
 #include <autoware/planning_evaluator/planning_evaluator_node.hpp>
 #include <autoware/planning_factor_interface/planning_factor_interface.hpp>
-#include <autoware_trajectory_validator/msg/metric_report.hpp>
-#include <autoware_trajectory_validator/msg/risk_level.hpp>
-#include <autoware_trajectory_validator/msg/validation_report.hpp>
-#include <autoware_trajectory_validator/msg/validation_report_array.hpp>
+#include <autoware_internal_planning_msgs/msg/metric_report.hpp>
+#include <autoware_internal_planning_msgs/msg/risk_level.hpp>
+#include <autoware_internal_planning_msgs/msg/validation_report.hpp>
+#include <autoware_internal_planning_msgs/msg/validation_report_array.hpp>
 
 #include "autoware_perception_msgs/msg/predicted_objects.hpp"
 #include "autoware_planning_msgs/msg/trajectory.hpp"
@@ -957,10 +957,10 @@ TEST_F(EvalTest, TestSteeringChangeCountTimeOut)
 
 TEST_F(EvalTest, TestTrajectoryValidationNoReaggregationWithoutNewMessage)
 {
-  using autoware_trajectory_validator::msg::MetricReport;
-  using autoware_trajectory_validator::msg::RiskLevel;
-  using autoware_trajectory_validator::msg::ValidationReport;
-  using autoware_trajectory_validator::msg::ValidationReportArray;
+  using autoware_internal_planning_msgs::msg::MetricReport;
+  using autoware_internal_planning_msgs::msg::RiskLevel;
+  using autoware_internal_planning_msgs::msg::ValidationReport;
+  using autoware_internal_planning_msgs::msg::ValidationReportArray;
 
   auto validation_pub = rclcpp::create_publisher<ValidationReportArray>(
     dummy_node, "/planning_evaluator/input/validation_reports", 1);
@@ -1007,10 +1007,10 @@ TEST_F(EvalTest, TestTrajectoryValidationNoReaggregationWithoutNewMessage)
 
 TEST_F(EvalTest, TestTrajectoryValidationSafeToErrorToSafe)
 {
-  using autoware_trajectory_validator::msg::MetricReport;
-  using autoware_trajectory_validator::msg::RiskLevel;
-  using autoware_trajectory_validator::msg::ValidationReport;
-  using autoware_trajectory_validator::msg::ValidationReportArray;
+  using autoware_internal_planning_msgs::msg::MetricReport;
+  using autoware_internal_planning_msgs::msg::RiskLevel;
+  using autoware_internal_planning_msgs::msg::ValidationReport;
+  using autoware_internal_planning_msgs::msg::ValidationReportArray;
 
   auto validation_pub = rclcpp::create_publisher<ValidationReportArray>(
     dummy_node, "/planning_evaluator/input/validation_reports", 1);
