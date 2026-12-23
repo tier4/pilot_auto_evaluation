@@ -32,6 +32,7 @@
   <depend>geometry_msgs</depend>
   <depend>lanelet2_core</depend>
   <depend>libboost-dev</depend>
+  <depend>lane_event_classifier_msgs</depend>
   <depend>nav_msgs</depend>
   <depend>nlohmann-json-dev</depend>
   <depend>pluginlib</depend>

@@ -51,6 +51,7 @@ These files also provide string conversions and human-readable descriptions for 
 8. [Blinker Metrics](#blinker-metrics)
 9. [Trajectory validation metrics](#trajectory-validation-metrics)
 10. [Other Information](#other-information)
+11. [Lane Events](#lane-events)
 
 ## Detailed Metrics
 
@@ -313,6 +314,20 @@ Metrics are calculated and published only when the node receives a message on `~
     - `/{scope}/error_count`: total error episodes.
     - `/{scope}/value/min`, `/{scope}/value/max`, `/{scope}/value/count`: session statistics over published `metric_value` samples.
     - `/{scope}/value/mean`: also output for non-`check_*` metrics (e.g. speed, DRAC, RSS).
+
+### Lane Events
+
+`lane_event` groups consecutive samples of the same driving state into an episode.
+Every 100 ms, the evaluator processes only the newest `DrivingFactor` received since the last poll.
+It can miss intermediate transitions and omits lane event metrics when no new message arrives.
+
+Metrics use the prefix `lane_event/{driving_state}/` (e.g. `lane_following` or `lane_change`).
+Unrecognized state codes use `state_<number>` to distinguish them from the classifier’s `unknown` state.
+
+- `count`: number of episodes, including the initial episode and any ongoing episode.
+- `duration` (published): elapsed seconds in the current episode, or zero for inactive states.
+- `duration/min`, `duration/max`, `duration/mean`, and `duration/total` (JSON): episode duration
+  statistics in seconds, including the ongoing episode up to the last sample.
 
 ### Other Information
 
